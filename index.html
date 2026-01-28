@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8" />
+  <title>ಕರ್ನಾಟಕ ಸರ್ಕಾರ – ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆ ಟೋಕನ್ ನೋಂದಣಿ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body { font-family: "Noto Sans Kannada", Arial, sans-serif; background:#f2f4f7; margin:0; }
+    header { background:#003366; color:#fff; padding:15px; text-align:center; }
+    header h1 { margin:5px 0; font-size:22px; }
+    header h2 { margin:0; font-size:14px; font-weight:normal; }
+    .container { max-width:900px; margin:20px auto; background:#fff; padding:20px; border-radius:6px; box-shadow:0 0 10px rgba(0,0,0,0.1); }
+    h3 { color:#003366; border-bottom:2px solid #003366; padding-bottom:5px; }
+    label { display:block; margin-top:12px; font-weight:bold; }
+    input, select, textarea, button { width:100%; padding:8px; margin-top:5px; }
+    button { background:#0066cc; color:#fff; border:none; margin-top:15px; cursor:pointer; font-size:16px; }
+    button:hover { background:#004c99; }
+    .info { background:#eef5ff; padding:10px; margin:10px 0; border-left:4px solid #0066cc; }
+    table { width:100%; border-collapse:collapse; margin-top:15px; }
+    th, td { border:1px solid #ccc; padding:8px; text-align:center; }
+    th { background:#003366; color:#fff; }
+    footer { text-align:center; font-size:12px; padding:10px; color:#555; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ಕರ್ನಾಟಕ ಸರ್ಕಾರ</h1>
+  <h2>ಆರೋಗ್ಯ ಮತ್ತು ಕುಟುಂಬ ಕಲ್ಯಾಣ ಇಲಾಖೆ</h2>
+  <h2>ಆರೋಗ್ಯ ಮಾತು ಕಲ್ಯಾಣ ಯೋಜನೆ</h2>
+</header>
+
+<div class="container">
+  <h3>ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆ ಟೋಕನ್ ನೋಂದಣಿ (Demo)</h3>
+
+  <div class="info" id="dateTime"></div>
+
+  <label>ಆಸ್ಪತ್ರೆ ಆಯ್ಕೆ ಮಾಡಿ</label>
+  <select id="hospital">
+    <option>ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆ ಉತ್ತರಹಳ್ಳಿ</option>
+    <option>ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆ ಕೆಂಗೇರಿ</option>
+    <option>ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆ ಚನ್ನಸಂದ್ರ</option>
+    <option>ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆ ಜಯನಗರ</option>
+    <option>ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆ ವಿಜಯನಗರ</option>
+    <option>ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆ ಚಾಮರಾಜಪೇಟೆ</option>
+    <option>ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆ ಯಲಹಂಕ</option>
+    <option>ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆ ವೈಟ್‌ಫೀಲ್ಡ್</option>
+    <option>ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆ ಕಡುಗೋಡಿ</option>
+    <option>ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆ ನಾಗರಭಾವಿ</option>
+  </select>
+
+  <label>ರೋಗಿಯ ಹೆಸರು</label>
+  <input type="text" id="name" placeholder="ಹೆಸರು / Name" />
+
+  <label>ವಯಸ್ಸು</label>
+  <input type="number" id="age" />
+
+  <label>ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</label>
+  <input type="tel" id="mobile" />
+
+  <label>ಲಕ್ಷಣಗಳು / ಸಮಸ್ಯೆ</label>
+  <textarea id="problem" placeholder="ಸಮಸ್ಯೆ / Problem"></textarea>
+
+  <button onclick="registerToken()">ಟೋಕನ್ ನೋಂದಣಿ ಮಾಡಿ</button>
+
+  <h3>ಇಂದಿನ ಟೋಕನ್ ವಿವರಗಳು</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>ಟೋಕನ್ ಸಂಖ್ಯೆ</th>
+        <th>ಹೆಸರು</th>
+        <th>ವಯಸ್ಸು</th>
+        <th>ಲಕ್ಷಣಗಳು</th>
+        <th>ಸ್ಲಾಟ್</th>
+      </tr>
+    </thead>
+    <tbody id="tokenTable"></tbody>
+  </table>
+</div>
+
+<footer>
+  © Government of Karnataka – Demo Portal Only
+</footer>
+
+<script>
+// Simple English → Kannada word mapping (demo level)
+const dict = {
+  fever: "ಜ್ವರ",
+  cold: "ಸೀತ",
+  pain: "ನೋವು",
+  headache: "ತಲೆನೋವು",
+  cough: "ಕೆಮ್ಮು"
+};
+
+function translateToKannada(text) {
+  let result = text.toLowerCase();
+  for (let key in dict) {
+    result = result.replaceAll(key, dict[key]);
+  }
+  return result;
+}
+
+function getISTDate() {
+  const now = new Date();
+  return new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+}
+
+function getSlot(time) {
+  const h = time.getHours() + time.getMinutes() / 60;
+  if (h >= 9.5 && h < 13.5) return "09:30 - 13:30";
+  if (h >= 14.5 && h < 17.5) return "14:30 - 17:30";
+  if (h >= 18.5 && h < 20.5) return "18:30 - 20:30";
+  return null;
+}
+
+function resetIfNewDay() {
+  const today = getISTDate().toDateString();
+  if (localStorage.getItem("date") !== today) {
+    localStorage.clear();
+    localStorage.setItem("date", today);
+  }
+}
+
+function registerToken() {
+  resetIfNewDay();
+
+  const now = getISTDate();
+  const slot = getSlot(now);
+  if (!slot) {
+    alert("ಈ ಸಮಯದಲ್ಲಿ ಟೋಕನ್ ಲಭ್ಯವಿಲ್ಲ");
+    return;
+  }
+
+  let tokens = JSON.parse(localStorage.getItem("tokens") || "[]");
+  const slotCount = tokens.filter(t => t.slot === slot).length;
+
+  if (slotCount >= 30) {
+    alert("ಈ ಸ್ಲಾಟ್ ತುಂಬಿದೆ");
+    return;
+  }
+
+  const problemText = translateToKannada(document.getElementById("problem").value);
+
+  const token = {
+    no: tokens.length + 1,
+    name: document.getElementById("name").value,
+    age: document.getElementById("age").value,
+    problem: problemText,
+    slot: slot,
+    hospital: document.getElementById("hospital").value
+  };
+
+  tokens.push(token);
+  localStorage.setItem("tokens", JSON.stringify(tokens));
+  loadTable();
+}
+
+function loadTable() {
+  resetIfNewDay();
+  const tbody = document.getElementById("tokenTable");
+  tbody.innerHTML = "";
+  const tokens = JSON.parse(localStorage.getItem("tokens") || "[]");
+  tokens.forEach(t => {
+    const row = `<tr><td>${t.no}</td><td>${t.name}</td><td>${t.age}</td><td>${t.problem}</td><td>${t.slot}</td></tr>`;
+    tbody.innerHTML += row;
+  });
+}
+
+function updateTime() {
+  const now = getISTDate();
+  document.getElementById("dateTime").innerText = "ದಿನಾಂಕ & ಸಮಯ (IST): " + now.toLocaleString("kn-IN");
+}
+
+setInterval(updateTime, 1000);
+loadTable();
+</script>
+
+</body>
+</html>
